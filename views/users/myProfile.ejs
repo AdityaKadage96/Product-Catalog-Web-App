@@ -1,0 +1,76 @@
+
+<%- include("../partials/header") %>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Welcome, <%= user.username %>!</h2>
+  <h4>Your Products:</h4>
+
+  <% if (products.length === 0) { %>
+    <p>You haven't added any products yet.</p>
+  <% } else { %>
+    <div class="row">
+      <% products.forEach(product => { %>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <% if (product.images && product.images.length > 0) { %>
+              <img src="<%= product.images[0].url %>" class="card-img-top">
+            <% } %>
+            <div class="card-body">
+              <h5><%= product.name %></h5>
+              <p><%= product.description %></p>
+              <p><%= product.price %> ₹</p>
+
+              <!-- View Button -->
+              <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a>
+
+              <!-- Edit Button -->
+              <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+
+              <!-- Delete Button -->
+              <form method="POST" action="/products/<%= product._id %>?_method=DELETE" style="display:inline;">
+                <button class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>
+
+
+<!-- <%- include("../partials/header") %>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Welcome, <%= user.username %>!</h2>
+  <h4>Your Products:</h4>
+
+  <% if (products.length === 0) { %>
+    <p>You haven't added any products yet.</p>
+  <% } else { %>
+    <div class="row">
+      <% products.forEach(product => { %>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <% if (product.images && product.images.length > 0) { %>
+              <img src="<%= product.images[0].url %>" class="card-img-top">
+            <% } %>
+            <div class="card-body">
+              <h5><%= product.name %></h5>
+              <p><%= product.description %></p>
+              <p><%= product.price %> ₹</p>
+              <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+              <form method="POST" action="/products/<%= product._id %>?_method=DELETE" style="display:inline;">
+                <button class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %> -->

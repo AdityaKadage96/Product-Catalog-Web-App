@@ -1,0 +1,241 @@
+<%- include("../partials/header") %>
+        
+       <% if (!currentUserId) { %>
+  <p>You're not logged in</p>
+<% } else { %>
+  <p>Welcome! Your ID is: <%= currentUserId %></p>
+<% } %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Add New Product</h3>
+        </div>
+        <div class="card-body">
+          <form action="/products" method="POST" enctype="multipart/form-data">
+            
+            <!-- Product Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Product Name</label>
+              <input type="text" class="form-control" id="name" name="name" required placeholder="Enter product name">
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+              <label for="price" class="form-label">Price (₹)</label>
+              <input type="number" class="form-control" id="price" name="price" required placeholder="Enter price">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="description" rows="4" required placeholder="Enter product description"></textarea>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+              <label for="category" class="form-label">Category</label>
+              <input type="text" class="form-control" id="category" name="category" required placeholder="Enter category">
+            </div>
+
+            <!-- Images -->
+            <div class="mb-3">
+              <label for="images" class="form-label">Product Images</label>
+              <input class="form-control" type="file" name="images" id="images" accept="image/*" multiple required onchange="previewMultipleImages(event)">
+            </div>
+
+            <!-- Multiple Image Previews -->
+            <div class="mb-3">
+              <div id="previewContainer" class="d-flex flex-wrap justify-content-center gap-2"></div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <a href="/products" class="btn btn-secondary">Back</a>
+              <button type="submit" class="btn btn-success">Add Product</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Preview Multiple Images -->
+<script>
+  function previewMultipleImages(event) {
+    const files = event.target.files;
+    const container = document.getElementById("previewContainer");
+    container.innerHTML = ""; // Clear old previews
+
+    Array.from(files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.style.maxHeight = "120px";
+        img.style.maxWidth = "120px";
+        img.classList.add("img-thumbnail");
+        container.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+</script>
+
+      <!-- <% if (!currentUserId) { %>
+  <p>You're not logged in</p>
+<% } else { %> -->
+  <!-- <p>Welcome <%= currentUserId.username %> (ID: <%= currentUserId._id %>)</p> -->
+    <!-- <p>Welcome! Your ID is: <%= currentUserId %></p>
+<% } %> -->
+
+     
+      <!-- <div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Add New Product</h3>
+        </div>
+        <div class="card-body">
+          <form action="/products" method="POST" enctype="multipart/form-data">
+            
+            <div class="mb-3">
+              <label for="name" class="form-label">Product Name</label>
+              <input type="text" class="form-control" id="name" name="name" placeholder="Enter product name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="price" class="form-label">Price (₹)</label>
+              <input type="number" class="form-control" id="price" name="price" placeholder="Enter price" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="description" rows="4" placeholder="Enter product description" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="category" class="form-label">Category</label>
+              <input type="text" class="form-control" id="category" name="category" placeholder="Enter category" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="images" class="form-label">Product Images</label>
+              <input class="form-control" type="file" name="images" id="images" accept="image/*" multiple required onchange="previewImage(event)">
+            </div> -->
+
+            <!-- Optional image preview -->
+            <!-- <div class="mb-3 text-center">
+              <img id="imagePreview" src="#" alt="Image Preview" style="display: none; max-height: 200px;" class="img-thumbnail mt-2" />
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <a href="/products" class="btn btn-secondary">Back</a>
+              <button type="submit" class="btn btn-success">Add Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function previewImage(event) {
+    const preview = document.getElementById("imagePreview");
+    const file = event.target.files[0];
+    if (file) {
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    }
+  }
+</script> -->
+
+
+
+
+
+<!-- <h1>Add New Product</h1>
+
+<form action="/products" method="POST" enctype="multipart/form-data">
+  <label>Product Name:</label>
+  <input type="text" name="name" placeholder="Product Name" required /><br />
+
+  <label>Price:</label>
+  <input type="number" name="price" placeholder="Price" required /><br />
+
+  <label>Description:</label>
+  <textarea name="description" placeholder="Product Description" required></textarea><br />
+
+  <label>Category:</label>
+  <input type="text" name="category" placeholder="Category" required /><br /> -->
+
+  <!-- ✅ Correct file input for image upload -->
+  <!-- <label>Product Image:</label> -->
+  <!-- <input type="file" name="image" accept="image/*" onchange="previewImage(event)" required /><br /> -->
+   <!-- <input type="file" name="images"  accept="image/*" multiple required onchange="previewImage(event)"   /><br /> -->
+
+  <!-- Optional: Image Preview before submitting -->
+  <!-- <img id="imagePreview" src="#" alt="Image Preview" style="display: none; max-height: 200px; margin-top: 10px;" /><br />
+
+  <button type="submit">Add Product</button>
+</form>
+
+<script>
+  function previewImage(event) {
+    const preview = document.getElementById("imagePreview");
+    preview.src = URL.createObjectURL(event.target.files[0]);
+    preview.style.display = "block";
+  }
+</script> -->
+
+<!-- <div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Add New Product</h3>
+        </div>
+        <div class="card-body">
+          <form action="/products" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label for="name" class="form-label">Product Name</label>
+              <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="price" class="form-label">Price (₹)</label>
+              <input type="number" class="form-control" id="price" name="price" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="image" class="form-label">Image URL</label>
+              <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="category" class="form-label">Category</label>
+              <input type="text" class="form-control" id="category" name="category">
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <a href="/products" class="btn btn-secondary">Back</a>
+              <button type="submit" class="btn btn-success">Add Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<%- include("../partials/footer") %>

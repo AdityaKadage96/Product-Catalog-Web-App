@@ -1,0 +1,217 @@
+
+ <%- include("../partials/header") %>
+          
+    <div class="container mt-4">
+  <div class="row">
+    <% if (products.length === 0) { %>
+      <div class="col-12">
+        <h3 class="text-center text-muted">No products found</h3>
+      </div>
+    <% } %>
+
+    <% products.forEach(product => { %>
+      <div class="col-md-4 mb-4">
+        <!-- 🔲 Card border highlights your product -->
+        <div class="card shadow-sm <%= currentUserId && product.owner && currentUserId.toString() === product.owner._id.toString() ? 'border-success' : 'border-secondary' %>">
+
+          <!-- 🖼️ Image Carousel -->
+          <% if (product.images && product.images.length > 0) { %>
+            <div id="carousel-<%= product._id %>" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <% product.images.forEach((img, index) => { %>
+                  <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                    <img src="<%= typeof img === 'string' ? img : img.url %>" class="d-block w-100" alt="<%= product.name %>">
+                  </div>
+                <% }); %>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carousel-<%= product._id %>" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carousel-<%= product._id %>" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          <% } else { %>
+            <p class="text-center text-muted">No image available</p>
+          <% } %>
+
+          <!-- 📦 Product Info -->
+          <div class="card-body">
+            <!-- 👤 Owner Label -->
+             <% if (product.owner && product.owner.username) { %>
+                  <span class="badge bg-secondary mb-2">By: <%= product.owner?.username %></span>
+            <% } else { %>
+                 <span class="badge bg-secondary mb-2">By: Unknown</span>
+            <% } %>
+
+            <!-- <% if (currentUserId && product.owner && currentUserId.toString() === product.owner._id.toString()) { %>
+              <span class="badge bg-success mb-2">Your Product</span>
+            <% } else { %>
+              <span class="badge bg-secondary mb-2">By: <%= product.owner?.username || "Unknown" %></span>
+            <% } %> -->
+
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text">Price: ₹<%= product.price %></p>
+            <p class="card-text">Description: <%= product.description %></p>
+            <p class="card-text">Category: <%= product.category %></p>
+
+            <!-- 🔘 Action Buttons -->
+            <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a>
+
+            <% if (currentUserId && product.owner && currentUserId.toString() === product.owner._id.toString()) { %>
+              <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+              <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+                <button class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+
+   <!-- <% if (!session.passport) { %>
+  <a href="/auth/login">Login</a>
+<% } else { %>
+  <a href="/auth/logout">Logout</a>
+<% } %> -->
+
+<!-- <div class="container mt-4">
+  <div class="row">
+    <% if (products.length === 0) { %>
+      <div class="col-12">
+        <h3 class="text-center text-muted">No products found</h3>
+      </div>
+    <% } %>
+
+    <% products.forEach(product => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm"> -->
+          <!-- 🖼️ Image Carousel or Single Image -->
+          <!-- <% if (product.images && product.images.length > 0) { %>
+            <div id="carousel-<%= product._id %>" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <% product.images.forEach((img, index) => { %>
+                  <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                    <img src="<%= typeof img === 'string' ? img : img.url %>" class="d-block w-100" alt="<%= product.name %>">
+                  </div>
+                <% }); %>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carousel-<%= product._id %>" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carousel-<%= product._id %>" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+           <% } else { %>
+            <p class="text-center text-muted">No image available</p>
+          <% } %> -->
+
+          <!-- 🧾 Product Info -->
+          <!-- <div class="card-body">
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text">Price: ₹<%= product.price %></p>
+            <p class="card-text">Description: <%= product.description %></p>
+            <p class="card-text">Category: <%= product.category %></p>
+             -->
+            <!-- 🔘 Buttons -->
+            
+            <!-- 🔘 Buttons -->
+             <!-- <a href="/products" class="btn btn-secondary">Back</a> -->
+   <!-- <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a>
+<% if (currentUserId && product.owner && currentUserId.toString() === product.owner._id.toString()) { %>
+  <a href="/products/<%= product._id %>/edit" class="btn btn-warning">Edit</a>
+  <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+    <button class="btn btn-danger">Delete</button>
+  </form>
+<% } %> -->
+
+        <!-- <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a> -->
+            <!-- <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a>
+            <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+            <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+              <button class="btn btn-danger btn-sm">Delete</button>
+            </form> -->
+            
+          <!-- </div>
+        </div>
+      </div>
+    <% }) ;%>
+  </div>
+</div> -->
+
+          <!-- <div class="container mt-4">
+  <h2 class="mb-4">All Products</h2>
+  <div class="row">
+    <% products.forEach(product => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <% if (product.image) { %>
+            <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>">
+          <% } %>
+          <div class="card-body">
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text">Price: ₹<%= product.price %></p>
+            <p class="card-text">Image: <%= product.image %></p>
+            <p class="card-text">Description: <%= product.description %></p>
+            <p class="card-text">Category: <%= product.category %></p>
+            <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a>
+            <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+            <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+              <button class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div> -->
+
+
+        <!-- <div class="container mt-4">
+  <h2 class="mb-4">All Products</h2>
+  <div class="row">
+    <% products.forEach(product => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <% if (Array.isArray(product.image) && product.image.length > 0) { %>
+            <img src="<%= product.image[0] %>" class="card-img-top" alt="<%= product.name %>">
+          <% } else if (typeof product.image === 'string' && product.image.trim() !== '') { %>
+            <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>">
+          <% } else if (product.images && Array.isArray(product.images) && product.images.length > 0) { %>
+            <% if (typeof product.images[0] === 'string') { %>
+              <img src="<%= product.images[0] %>" class="card-img-top" alt="<%= product.name %>">
+            <% } else if (product.images[0].url) { %>
+              <img src="<%= product.images[0].url %>" class="card-img-top" alt="<%= product.name %>">
+            <% } %>
+          <% } else { %>
+            <p class="text-muted text-center">No image available</p>
+          <% } %>
+
+          <div class="card-body">
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text">Price: ₹<%= product.price %></p>
+            <p class="card-text">Image: <%= product.images %></p>
+            <p class="card-text">Description: <%= product.description %></p>
+            <p class="card-text">Category: <%= product.category %></p>
+            <a href="/products/<%= product._id %>" class="btn btn-primary btn-sm">View</a>
+            <a href="/products/<%= product._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+            <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+              <button class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div> -->
+
+
+
+<%- include("../partials/footer") %> 
+
+
+
